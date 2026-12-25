@@ -3,16 +3,35 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hello World!</title>
+    <title>Drawing Recognition</title>
 </head>
 <body>
-    <h1>Hello, World!</h1>
+    <h1>Drawing Recognition</h1>
 </body>
 
-<!-- for user drawingf -->
+<!-- for user drawing -->
 <canvas id="c" width="600" height="400" style="border:1px solid"></canvas>
 <script>
+const canvas = document.getElementById("c");
+const ctx = canvas.getContext("2d");
+let points = [], drawing = false;
 
+canvas.onpointerdown = e => {
+  drawing = true;
+  points = [{ x: e.offsetX, y: e.offsetY }];
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  ctx.beginPath();
+  ctx.moveTo(e.offsetX, e.offsetY);
+};
+canvas.onpointermove = e => {
+  if (!drawing) return;
+  points.push({ x: e.offsetX, y: e.offsetY });
+  ctx.lineTo(e.offsetX, e.offsetY);
+  ctx.stroke();
+};
+window.onpointerup = () => {
+  if (!drawing) return;
+  drawing = false;
+  console.log(points);
+};
 </script>
-
-</html>
