@@ -37,4 +37,11 @@ window.onpointerup = () => {
 </script>
 <!-- 
 Problems:
-- speed of cursor distributes points, needs to find a way to space them out so the comparisons for templates recognition is right -->
+- speed of cursor distributes points, needs to find a way to space them out so the comparisons for templates recognition is right
+
+- resample function; sum of all segment lengths + the spacing between them (total length / no. of gaps)
+- could use Math.hypot() for hypotneuse of 2 points
+- path length is sum of all hypotenouses of every small segment
+- for any n points, there will be n-1 samples
+
+-->
